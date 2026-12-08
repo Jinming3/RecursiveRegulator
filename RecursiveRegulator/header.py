@@ -244,9 +244,9 @@ class ForwardEulerPEM(nn.Module):
                     y_nn = x_step[:, 0].clone().detach().numpy()
 
                     u_in = np.concatenate((self.model.out_k.clone().detach().numpy().T, u_step), axis=0)  #[q+, u]
-                    
-                    self.factor.pem_one(y[q] - y_nn, u_in, on=True)
+                
                     x_out = x_step.clone().detach().numpy() + self.factor.Xhat[:, 0]
+                    self.factor.pem_one(y[q] - y_nn, u_in, on=True)
                     # self.pem_out.append(self.factor.Xhat[:, 0])
                     self.xhat_data[q, :] = x_out
                     x_step = torch.tensor(x_out, dtype=torch.float32)
